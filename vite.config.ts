@@ -1,14 +1,20 @@
 import { defineConfig } from 'vite';
+import dts from 'vite-plugin-dts';
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path';
 
 export default defineConfig({
-    plugins: [react()],
+    plugins: [
+        react(),
+        dts({
+            include: ['src'],
+            outDir: 'dist/types',
+        })
+    ],
     build: {
         lib: {
-            // 指向统一导出文件
             entry: resolve(__dirname, 'src/index.ts'),
-            name: 'PixiComponents',
+            name: 'Zen Pixi Control Library',
             fileName: (format) => `zen-control-lib.${format}.js`,
         },
         rollupOptions: {
@@ -16,8 +22,6 @@ export default defineConfig({
             output: {
                 globals: {
                     'pixi.js': 'PIXI',
-                    'react': 'React',
-                    'react-dom': 'ReactDOM',
                 },
             },
         },

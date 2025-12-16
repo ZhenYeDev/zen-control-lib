@@ -5,14 +5,18 @@
     "lib": ["ES2023"],
     "module": "ESNext",
     "types": ["node"],
+    "outDir": "./dist",
     "skipLibCheck": true,
+
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
 
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
-    "noEmit": true,
 
     /* Linting */
     "strict": true,

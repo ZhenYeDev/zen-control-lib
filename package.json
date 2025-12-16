@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": {
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/zen-control-lib.es.js",
       "require": "./dist/zen-control-lib.umd.js"
     }
@@ -12,6 +13,7 @@
   "files": [
     "dist"
   ],
+  "types": "./dist/types/vite.config.d.ts",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -19,11 +21,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "pixi.js": "^8.14.3"
-  },
-  "peerDependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "pixi.js": "^8.14.3",
+    "vite-plugin-dts": "^4.5.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
